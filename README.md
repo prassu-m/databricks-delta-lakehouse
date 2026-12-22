@@ -8,6 +8,8 @@ The project uses synthetic order events only. It does not contain employer code,
 
 This project was run end to end in **Databricks Free Edition on serverless compute** before being uploaded to GitHub. All 9 executable notebook cells succeeded, producing 8 Bronze rows, 3 Silver rows, 1 quarantined row, and 2 Gold rows totaling 438.49 in gross revenue.
 
+![Databricks validation results](validation/results.gif)
+
 - [Validation results](validation/validation-results.md)
 - [Executed Databricks notebook export](validation/executed-databricks-notebook.html)
 - [Runnable validation notebook](notebooks/00_databricks_validation_run.py)
@@ -48,6 +50,7 @@ The project ingests synthetic order events into a Unity Catalog Volume, loads th
 │   └── 04_liquid_clustering_maintenance.py
 ├── validation/
 │   ├── executed-databricks-notebook.html
+│   ├── results.gif
 │   └── validation-results.md
 ├── resources/
 │   └── lakehouse_job.yml

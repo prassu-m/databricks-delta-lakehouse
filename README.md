@@ -14,7 +14,7 @@ This project was run end to end in **Databricks Free Edition on serverless compu
 
 ## Architecture
 
-![Databricks Delta Lakehouse architecture](docs/architecture.svg)
+![Databricks Delta Lakehouse architecture](docs/architecture.gif)
 
 The project ingests synthetic order events into a Unity Catalog Volume, loads them into Bronze with Auto Loader, deduplicates CDC events, quarantines invalid records, merges valid upserts and deletes into Silver, and builds customer daily aggregates in Gold. Unity Catalog governs the catalog, schemas, volumes, and Delta tables.
 
@@ -37,7 +37,9 @@ The project ingests synthetic order events into a Unity Catalog Volume, loads th
 ├── data/
 │   └── sample_order_events.jsonl
 ├── docs/
-│   └── architecture.png
+│   ├── architecture.gif
+│   ├── architecture.png
+│   └── architecture.svg
 ├── notebooks/
 │   ├── 00_databricks_validation_run.py
 │   ├── 01_bronze_autoloader.py

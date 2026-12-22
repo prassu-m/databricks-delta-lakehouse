@@ -1,0 +1,20 @@
+bundle:
+  name: databricks-delta-lakehouse
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    default: lakehouse_demo
+  landing_path:
+    default: /Volumes/lakehouse_demo/bronze/landing/orders
+  checkpoint_path:
+    default: /Volumes/lakehouse_demo/bronze/checkpoints/order_events
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://<your-databricks-workspace-url>

@@ -1,0 +1,55 @@
+resources:
+  jobs:
+    lakehouse_job:
+      name: databricks-delta-lakehouse-${bundle.target}
+      tasks:
+        - task_key: bronze_autoloader
+          job_cluster_key: lakehouse_cluster
+          notebook_task:
+            notebook_path: ../notebooks/01_bronze_autoloader.py
+            base_parameters:
+              catalog: ${var.catalog}
+              landing_path: ${var.landing_path}
+              checkpoint_path: ${var.checkpoint_path}
+
+        - task_key: silver_cdc_merge
+          depends_on:
+            - task_key: bronze_autoloader
+          job_cluster_key: lakehouse_cluster
+          notebook_task:
+            notebook_path: ../notebooks/02_silver_cdc_merge.py
+            base_parameters:
+              catalog: ${var.catalog}
+              checkpoint_path: ${var.checkpoint_path}
+
+        - task_key: gold_customer_orders
+          depends_on:
+            - task_key: silver_cdc_merge
+          job_cluster_key: lakehouse_cluster
+          notebook_task:
+            notebook_path: ../notebooks/03_gold_customer_orders.py
+            base_parameters:
+              catalog: ${var.catalog}
+
+        - task_key: liquid_clustering_maintenance
+          depends_on:
+            - task_key: gold_customer_orders
+          job_cluster_key: lakehouse_cluster
+          notebook_task:
+            notebook_path: ../notebooks/04_liquid_clustering_maintenance.py
+            base_parameters:
+              catalog: ${var.catalog}
+
+      job_clusters:
+        - job_cluster_key: lakehouse_cluster
+          new_cluster:
+            spark_version: 15.4.x-scala2.12
+            node_type_id: Standard_DS3_v2
+            data_security_mode: SINGLE_USER
+            runtime_engine: PHOTON
+            num_workers: 0
+            custom_tags:
+              ResourceClass: SingleNode
+            spark_conf:
+              spark.master: local[*, 4]
+              spark.databricks.cluster.profile: singleNode

@@ -2,6 +2,8 @@
 
 This project was run end to end in Databricks before being uploaded to GitHub.
 
+![Databricks validation results](results.gif)
+
 ## Run details
 
 - **Platform:** Databricks Free Edition

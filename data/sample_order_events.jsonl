@@ -1,0 +1,8 @@
+{"order_id":"ord-1001","customer_id":"cust-001","operation":"upsert","status":"created","amount":129.99,"order_date":"2026-12-20","event_timestamp":"2026-12-20T10:00:00Z","sequence":1}
+{"order_id":"ord-1001","customer_id":"cust-001","operation":"upsert","status":"completed","amount":129.99,"order_date":"2026-12-20","event_timestamp":"2026-12-20T11:00:00Z","sequence":2}
+{"order_id":"ord-1002","customer_id":"cust-001","operation":"upsert","status":"completed","amount":59.50,"order_date":"2026-12-20","event_timestamp":"2026-12-20T12:15:00Z","sequence":1}
+{"order_id":"ord-1003","customer_id":"cust-002","operation":"upsert","status":"paid","amount":249.00,"order_date":"2026-12-20","event_timestamp":"2026-12-20T13:00:00Z","sequence":1}
+{"order_id":"ord-1003","customer_id":"cust-002","operation":"upsert","status":"completed","amount":249.00,"order_date":"2026-12-20","event_timestamp":"2026-12-20T15:30:00Z","sequence":2}
+{"order_id":"ord-1004","customer_id":"cust-003","operation":"upsert","status":"created","amount":19.99,"order_date":"2026-12-20","event_timestamp":"2026-12-20T16:00:00Z","sequence":1}
+{"order_id":"ord-1004","customer_id":"cust-003","operation":"delete","status":"cancelled","amount":19.99,"order_date":"2026-12-20","event_timestamp":"2026-12-20T16:05:00Z","sequence":2}
+{"order_id":"ord-1005","customer_id":"cust-004","operation":"upsert","status":"completed","amount":-10.00,"order_date":"2026-12-20","event_timestamp":"2026-12-20T17:00:00Z","sequence":1}

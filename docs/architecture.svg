@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180" role="img" aria-labelledby="title desc">
+<title id="title">Databricks Delta Lakehouse architecture</title>
+<desc id="desc">Medallion architecture with Auto Loader, CDC merge, data quality quarantine, Unity Catalog governance, and validation checks.</desc>
+<style>
+  .bg{fill:#F7F9FC}.navy{fill:#10243E}.muted{fill:#5B6B7F}.white{fill:#fff}.light{fill:#CBD5E1}
+  .h1{font:700 46px Arial,sans-serif}.sub{font:25px Arial,sans-serif}.band{font:700 26px Arial,sans-serif}.band2{font:23px Arial,sans-serif}
+  .box{fill:#fff;stroke:#D7DEE8;stroke-width:3}.title{font:700 30px Arial,sans-serif;fill:#10243E}.text{font:22px Arial,sans-serif;fill:#5B6B7F}
+  .label{font:700 19px Arial,sans-serif;fill:#10243E}.arrow{stroke:#10243E;stroke-width:5;fill:none;marker-end:url(#arrow)}
+  .purple{stroke:#6D28D9}.teal{stroke:#0F766E}.green{stroke:#15803D}.redtext{font:700 20px Arial,sans-serif;fill:#E84B3C}
+  .foot{font:700 26px Arial,sans-serif;fill:#10243E}.foot2{font:24px Arial,sans-serif;fill:#5B6B7F}
+</style>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#10243E"/></marker>
+  <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6D28D9"/></marker>
+  <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#0F766E"/></marker>
+  <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#15803D"/></marker>
+  <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#E84B3C"/></marker>
+</defs>
+<rect class="bg" width="1800" height="1180"/>
+<rect x="48" y="40" width="1704" height="128" rx="28" class="navy"/>
+<text x="84" y="105" class="h1 white">Databricks Delta Lakehouse</text>
+<text x="84" y="145" class="sub light">Medallion architecture with Auto Loader, CDC merge, data quality quarantine, and Unity Catalog</text>
+<rect x="48" y="196" width="1704" height="66" rx="20" fill="#EAF0FF" stroke="#B9C9F5" stroke-width="2"/>
+<text x="80" y="238" class="band navy">Unity Catalog governance</text>
+<text x="500" y="238" class="band2 muted">catalog: workspace  |  bronze / silver / gold  |  Delta Lake  |  Liquid Clustering</text>
+
+<g>
+  <rect x="48" y="320" width="300" height="260" rx="24" class="box"/><rect x="48" y="320" width="300" height="14" fill="#E84B3C"/>
+  <text x="76" y="382" class="title">Source</text><text x="76" y="424" class="text">Synthetic JSON</text><text x="76" y="456" class="text">order events</text><text x="76" y="520" class="text">Inserts, updates,</text><text x="76" y="552" class="text">deletes, invalid rows</text>
+  <rect x="430" y="320" width="320" height="260" rx="24" class="box"/><rect x="430" y="320" width="320" height="14" fill="#2563EB"/>
+  <text x="458" y="382" class="title">Landing</text><text x="458" y="424" class="text">Unity Catalog Volume</text><text x="458" y="456" class="text">/Volumes/workspace/</text><text x="458" y="488" class="text">bronze/landing/orders</text><text x="458" y="552" class="text">Checkpoint volume</text>
+  <rect x="832" y="320" width="330" height="260" rx="24" fill="#FFF7ED" stroke="#D7DEE8" stroke-width="3"/><rect x="832" y="320" width="330" height="14" fill="#B45309"/>
+  <text x="860" y="382" class="title">Bronze</text><text x="860" y="424" class="text">Auto Loader</text><text x="860" y="456" class="text">cloudFiles ingestion</text><text x="860" y="520" class="text">bronze.order_events</text><text x="860" y="552" class="text">8 rows validated</text>
+  <rect x="1244" y="320" width="508" height="260" rx="24" fill="#F5F3FF" stroke="#D7DEE8" stroke-width="3"/><rect x="1244" y="320" width="508" height="14" fill="#6D28D9"/>
+  <text x="1272" y="382" class="title">CDC + Data Quality</text><text x="1272" y="424" class="text">PySpark window deduplication</text><text x="1272" y="456" class="text">Latest event per order</text><text x="1272" y="488" class="text">Validation rules</text><text x="1272" y="520" class="text">Valid records continue</text><text x="1272" y="552" class="text">Invalid records quarantined</text>
+</g>
+<path d="M348 450 H424" class="arrow"/><text x="365" y="438" class="label">files</text>
+<path d="M750 450 H826" class="arrow"/><text x="762" y="438" class="label">ingest</text>
+<path d="M1162 450 H1238" class="arrow"/><text x="1170" y="438" class="label">events</text>
+
+<g>
+  <rect x="1244" y="690" width="508" height="260" rx="24" fill="#ECFDF5" stroke="#D7DEE8" stroke-width="3"/><rect x="1244" y="690" width="508" height="14" fill="#0F766E"/>
+  <text x="1272" y="752" class="title">Silver + Quarantine</text><text x="1272" y="794" class="text">Delta MERGE INTO</text><text x="1272" y="826" class="text">silver.orders  |  3 rows</text><text x="1272" y="858" class="text">Quarantine table  |  1 row</text><text x="1272" y="890" class="text">Deleted order removed</text><text x="1272" y="922" class="text">Invalid order isolated</text>
+  <rect x="832" y="690" width="330" height="260" rx="24" fill="#F0FDF4" stroke="#D7DEE8" stroke-width="3"/><rect x="832" y="690" width="330" height="14" fill="#15803D"/>
+  <text x="860" y="752" class="title">Gold</text><text x="860" y="794" class="text">Customer daily orders</text><text x="860" y="826" class="text">gold.customer_</text><text x="860" y="858" class="text">daily_orders</text><text x="860" y="922" class="text">2 rows  |  Revenue 438.49</text>
+  <rect x="430" y="690" width="320" height="260" rx="24" class="box"/><rect x="430" y="690" width="320" height="14" fill="#2563EB"/>
+  <text x="458" y="752" class="title">Consumption</text><text x="458" y="794" class="text">BI dashboards</text><text x="458" y="826" class="text">Ad hoc SQL</text><text x="458" y="858" class="text">Data analysis</text><text x="458" y="922" class="text">Trusted aggregate data</text>
+  <rect x="48" y="690" width="300" height="260" rx="24" fill="#FEF2F2" stroke="#D7DEE8" stroke-width="3"/><rect x="48" y="690" width="300" height="14" fill="#E84B3C"/>
+  <text x="76" y="752" class="title">Validation</text><text x="76" y="794" class="text">Databricks serverless</text><text x="76" y="826" class="text">9 cells succeeded</text><text x="76" y="890" class="text">Counts, deletes,</text><text x="76" y="922" class="text">quarantine, revenue</text>
+</g>
+<path d="M1498 580 V684" stroke="#6D28D9" stroke-width="5" fill="none" marker-end="url(#arrowPurple)"/><text x="1468" y="640" class="label" fill="#6D28D9">merge</text>
+<path d="M1238 820 H1168" stroke="#0F766E" stroke-width="5" fill="none" marker-end="url(#arrowTeal)"/><text x="1160" y="808" class="label" fill="#0F766E">aggregate</text>
+<path d="M826 820 H756" stroke="#15803D" stroke-width="5" fill="none" marker-end="url(#arrowGreen)"/><text x="768" y="808" class="label" fill="#15803D">query</text>
+<path d="M348 975 H826" stroke="#E84B3C" stroke-width="4" stroke-dasharray="16 12" fill="none" marker-end="url(#arrowRed)"/>
+<text x="430" y="1010" class="redtext">validation checks across Bronze, Silver, quarantine, and Gold</text>
+<text x="48" y="1080" class="foot">Project focus: reliable CDC handling, not just ingestion.</text>
+<text x="48" y="1120" class="foot2">Updates, deletes, duplicates, and bad records are tested before Gold reporting.</text>
+</svg>
